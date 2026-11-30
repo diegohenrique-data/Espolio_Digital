@@ -10,7 +10,7 @@ O sistema soluciona o problema crescente da perda de ativos digitais (redes soci
 
 🎯 Principais Funcionalidades
 
-Cofre Digital Criptografado: Cadastro de logins, senhas e frases de recuperação com criptografia AES-256 no banco de dados.
+Cofre Digital Criptografado: Cadastro de logins, senhas e frases de recuperação com criptografia AES no banco de dados.
 
 Gestão de Herdeiros: Vínculo de ativos a herdeiros específicos através do CPF.
 
@@ -38,9 +38,21 @@ Frontend: HTML5, CSS3, TailwindCSS (CDN)
 
 Segurança: * SHA-256 para hash de senhas de acesso.
 
-AES-256 para criptografia bidirecional dos ativos digitais.
+AES-128 para criptografia bidirecional dos ativos digitais.
 
 IDE: Apache NetBeans
+
+🧱 Estrutura MVC do Código
+
+```
+src/java/
+├── model/          → Model: entidades (Usuario, AtivoDigital, Herdeiro, SolicitacaoLiberacao, LegadoDTO)
+│   └── DAO/        → acesso ao MySQL com JDBC (UsuarioDAO, AtivoDigitalDAO, HerdeiroDAO, SolicitacaoDAO)
+├── controller/     → Controller: Servlets (Login, Logout, AtivoDigital, Herdeiro, Legado, EditarPerfil, CarregarFoto)
+└── config/         → conexão (ConectaDB), criptografia AES (CryptoUtil) e hash SHA-256 (HashUtil)
+web/                → View: telas JSP/HTML com TailwindCSS
+database/           → script SQL de criação do banco
+```
 
 🗄️ Estrutura do Banco de Dados
 
@@ -72,7 +84,7 @@ Passo a Passo
 
 Clone o repositório:
 
-git clone [https://github.com/dibaaloned/Espolio-Digital.git](https://github.com/dibaaloned/Espolio-Digital.git)
+git clone https://github.com/diegohenrique-data/Espolio_Digital.git
 
 
 Configuração do Banco de Dados:
@@ -81,7 +93,7 @@ Abra seu gerenciador MySQL (Workbench/DBeaver).
 
 Crie um banco de dados chamado espoliodigital.
 
-Execute o script database/script_banco.sql para criar as tabelas.
+Execute o script database/espoliodigital.sql para criar as tabelas.
 
 Configuração da Conexão:
 
